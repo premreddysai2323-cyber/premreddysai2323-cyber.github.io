@@ -2,31 +2,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prem Sai Reddy | Portfolio</title>
-    <style>
-        body {
-            background: #0f172a;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 80px 20px;
-        }
-        h1 {
-            color: #38bdf8;
-            font-size: 42px;
-        }
-        p {
-            color: #cbd5e1;
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prem Sai Reddy | Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #090b12;
+    --text: #ffffff;
+    --muted: #a1a1aa;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.version {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    border-radius: 24px;
+    padding: 28px;
+    border: 1px solid #ffffff15;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: appear 0.7s ease both;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #00000050;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.hero {
+    background: linear-gradient(135deg, #30205c, #17162e);
+    min-height: 280px;
+}
+
+.education {
+    background: linear-gradient(135deg, #14532d, #102b25);
+}
+
+.skills {
+    background: linear-gradient(135deg, #164e63, #14243d);
+}
+
+.projects {
+    background: linear-gradient(135deg, #581c87, #30203e);
+}
+
+.journey {
+    background: linear-gradient(135deg, #713f12, #35251b);
+}
+
+.github {
+    background: linear-gradient(135deg, #303846, #171b25);
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    margin: 18px 0;
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+p {
+    color: #d4d4d8;
+    line-height: 1.7;
+}
+
+.label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c4b5fd;
+}
+
+.icon {
+    font-size: 34px;
+}
+
+.highlight {
+    color: #c4b5fd;
+}
+
+.score {
+    font-size: 60px;
+    font-weight: bold;
+    color: #86efac;
+    margin-top: 25px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background: #ffffff15;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+details {
+    margin-top: 20px;
+    background: #ffffff0b;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #ffffff18;
+    color: white;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.button:hover {
+    background: #ffffff30;
+}
+
+a:focus-visible, summary:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 0;
+    font-size: 13px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide {
+        grid-column: span 1;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        animation: none;
+        transition: none;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Prem Sai Reddy</h1>
-    <h2>Aspiring FDE & AI Engineer</h2>
-    <p>Welcome to my professional portfolio.</p>
-    <p>Dare to be Different.</p>
+<div class="container">
+
+<header>
+    <div class="logo">PSR.</div>
+    <div class="version">PORTFOLIO / V2.0</div>
+</header>
+
+<main class="grid">
+
+    <section class="card hero wide">
+        <div class="label">HELLO, WORLD 👋</div>
+        <h1>Prem Sai Reddy.</h1>
+        <h2 class="highlight">Aspiring FDE & AI Engineer</h2>
+        <p>Computer Science graduate passionate about
+        artificial intelligence and building solutions
+        for real-world problems.</p>
+        <details>
+            <summary>More about me</summary>
+            <p>Currently learning AI engineering,
+            software development and deployment.</p>
+        </details>
+    </section>
+
+    <section class="card education">
+        <div class="icon">🎓</div>
+        <div class="score">78%</div>
+        <h2>B.Tech</h2>
+        <p>Computer Science and Engineering</p>
+    </section>
+
+    <section class="card skills">
+        <div class="icon">💻</div>
+        <h2>Tech Stack</h2>
+        <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Git</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">AI Foundations</span>
+        </div>
+    </section>
+
+    <section class="card projects wide">
+        <div class="icon">🚀</div>
+        <h2>Featured Projects</h2>
+
+        <details>
+            <summary>Personal Portfolio — Deployed</summary>
+            <p>A responsive website built with HTML,
+            CSS and hosted using GitHub Pages.</p>
+        </details>
+
+        <details>
+            <summary>FDE Reels — Planned</summary>
+            <p>An interactive learning platform inspired
+            by short-form educational content.</p>
+        </details>
+    </section>
+
+    <section class="card journey wide">
+        <div class="icon">⚡</div>
+        <h2>My Engineering Journey</h2>
+        <p>Computer Science Graduate → AI Learner
+        → Aspiring Forward Deployed Engineer</p>
+        <h2>Dare to be Different.</h2>
+    </section>
+
+    <section class="card github">
+        <div class="icon">🐙</div>
+        <h2>GitHub</h2>
+        <p>Explore my repositories and development journey.</p>
+        <a class="button"
+           href="https://github.com/premreddysai2323-cyber"
+           target="_blank" rel="noopener noreferrer">
+           View Profile ↗
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Prem Sai Reddy | Built with curiosity.
+</footer>
+
+</div>
 </body>
 </html>
